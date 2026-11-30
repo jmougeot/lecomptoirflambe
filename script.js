@@ -7,36 +7,36 @@ if (location.protocol === 'file:') {
   history.replaceState(null, '', location.pathname.replace(/index\.html$|\.html$/, '') + location.search + location.hash);
 }
 
-// Horaires (heure de Paris) — 0 = dimanche ... 6 = samedi, 24 = minuit
+// Horaires (heure de Paris) — 0 = dimanche ... 6 = samedi, 24.5 = 0h30 le lendemain
 const HOURS = {
-  0: [9, 24],
-  1: [8, 23],
-  2: [8, 23],
-  3: [8, 23],
-  4: [8, 23],
-  5: [8, 23],
-  6: [9, 24],
+  0: [9, 24.5],
+  1: [9, 23],
+  2: [9, 23],
+  3: [9, 23],
+  4: [9, 23],
+  5: [9, 24.5],
+  6: [9, 24.5],
 };
 
 // Langue en cours : 'fr', 'de' ou 'en' (choisie tout en bas de ce fichier)
 let lang = 'fr';
 const WORDS = {
   fr: {
-    hour: (h) => (h === 24 ? 'minuit' : `${h}h`),
+    hour: (h) => { const H = Math.floor(h) % 24, m = Math.round((h % 1) * 60); return m ? `${H}h${String(m).padStart(2, '0')}` : `${H}h`; },
     open: (t) => `Ouvert maintenant · jusqu'à ${t}`,
     today: (t) => `Fermé · ouvre à ${t}`,
     tomorrow: (t) => `Fermé · ouvre demain à ${t}`,
     map: 'Le Comptoir Flambé sur la carte',
   },
   de: {
-    hour: (h) => (h === 24 ? 'Mitternacht' : `${h} Uhr`),
+    hour: (h) => { const H = Math.floor(h) % 24, m = Math.round((h % 1) * 60); return m ? `${H}:${String(m).padStart(2, '0')} Uhr` : `${H} Uhr`; },
     open: (t) => `Jetzt geöffnet · bis ${t}`,
     today: (t) => `Geschlossen · öffnet um ${t}`,
     tomorrow: (t) => `Geschlossen · öffnet morgen um ${t}`,
     map: 'Le Comptoir Flambé auf der Karte',
   },
   en: {
-    hour: (h) => (h === 24 ? 'midnight' : `${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}`),
+    hour: (h) => { const H = Math.floor(h) % 24, m = Math.round((h % 1) * 60), h12 = H % 12 || 12; return `${h12}${m ? ':' + String(m).padStart(2, '0') : ''} ${H >= 12 ? 'pm' : 'am'}`; },
     open: (t) => `Open now · until ${t}`,
     today: (t) => `Closed · opens at ${t}`,
     tomorrow: (t) => `Closed · opens tomorrow at ${t}`,
@@ -58,9 +58,12 @@ function parisNow() {
 function updateStatus() {
   const { day, time } = parisNow();
   const [open, close] = HOURS[day];
-  const isOpen = time >= open && time < close;
+  // Après minuit, on est peut-être encore dans la soirée de la veille (fermeture à 0h30)
+  const prevClose = HOURS[(day + 6) % 7][1];
+  const lateNight = time < prevClose - 24;
+  const isOpen = lateNight || (time >= open && time < close);
   const words = WORDS[lang];
-  let label = words.open(words.hour(close));
+  let label = words.open(words.hour(lateNight ? prevClose : close));
   if (!isOpen) {
     label = time < open
       ? words.today(words.hour(open))

@@ -79,7 +79,7 @@ Elle passe **uniquement par le visuel** : couleurs, motifs, animaux, emblèmes. 
 - **Menu plein écran** (mobile et tablette) : fond brun, trois grands liens en Instrument Serif, la page en cours en italique, adresse et téléphone en bas, village au trait tout en bas.
 - **Liste de plats** : nom en demi-gras, ingrédients en gris dessous, prix aligné à droite, filet fin entre chaque plat. Pas de photo par plat, pas de pictogramme.
 - **Onglets de la carte** (mobile et tablette) : petites majuscules, soulignement rouge sur la catégorie en cours, collés sous l'en-tête pendant le défilement.
-- **Pastille d'ouverture** : point vert ou corail + « Ouvert maintenant · jusqu'à 23h » ou « Fermé · ouvre à 8h », calculé à l'heure de Kaysersberg.
+- **Pastille d'ouverture** : point vert ou corail + « Ouvert maintenant · jusqu'à 23h » ou « Fermé · ouvre à 9h », calculé à l'heure de Kaysersberg.
 - **Photos** : coins arrondis de 18 px, formats portrait (4:5 et 3:4).
 - **Pied de page** : fond brun, nom en grand, trois colonnes (adresse, horaires, téléphone). Le village en silhouette le précède ; rien en dessous. Tout en bas du pied de page, une ligne de crédit discrète : « Site réalisé par Jacques Mougeot, co-fondateur d'Azerit », avec un lien vers azerit.tech.
 - **Choix de la langue** : « FR · DE · EN » dans l'en-tête (ordinateur et tablette) et au bas du menu plein écran (mobile), la langue en cours soulignée. Il reste discret : la langue se règle toute seule, personne n'a à choisir.
@@ -151,7 +151,7 @@ La galerie de l'accueil montre les vraies photos du restaurant (deux de la salle
 - [ ] Relecture des traductions allemande et anglaise de la carte
 - [ ] Numéro de téléphone (factice : 03 00 00 00 00)
 - [ ] Lien Instagram et mentions légales
-- [ ] Confirmer que « week-end » veut dire samedi et dimanche (9h – minuit)
+- [x] Horaires : 9h – 23h du lundi au jeudi, 9h – 0h30 du vendredi au dimanche
 
 ---
 
